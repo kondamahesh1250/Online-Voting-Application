@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <title>Voter Details</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f5f6fa;
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        text-decoration: none;
+        list-style: none;
+      }
+      a {
+        text-decoration: none !important;
+      }
+      /* ===== Navbar ===== */
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: #007bff;
+        padding: 12px 20px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      }
+      nav .logo {
+        font-weight: bold;
+        font-size: 1.2rem;
+        color: white;
+      }
+      nav .nav-links {
+        display: flex;
+        gap: 12px;
+      }
+      nav .nav-links a {
+        color: white;
+        font-weight: 500;
+        padding: 8px 12px;
+        border-radius: 5px;
+        transition: all 0.3s ease;
+      }
+      nav .nav-links a:hover {
+        background-color: white;
+        color: #007bff;
+      }
+
+      /* ===== Card ===== */
+      .container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: calc(100vh - 70px);
+      }
+
+      .card {
+        background: white;
+        padding: 30px 40px;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        width: 400px;
+        text-align: left;
+      }
+
+      h2 {
+        text-align: center;
+        color: #004aad;
+        margin-bottom: 25px;
+      }
+
+      p {
+        font-size: 1rem;
+        margin: 8px 0;
+        color: #333;
+      }
+
+      b {
+        color: #004aad;
+      }
+
+      /* ===== Buttons ===== */
+      .actions {
+        text-align: center;
+        margin-top: 25px;
+      }
+
+      .btn {
+        padding: 10px 20px;
+        margin: 0 8px;
+        border-radius: 6px;
+        color: white;
+        font-weight: 500;
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .btn-approve {
+        background-color: #28a745;
+      }
+      .btn-approve:hover {
+        background-color: #218838;
+      }
+
+      .btn-reject {
+        background-color: #dc3545;
+      }
+      .btn-reject:hover {
+        background-color: #c82333;
+      }
+
+      .btn-back {
+        background-color: #6c757d;
+      }
+      .btn-back:hover {
+        background-color: #5a6268;
+      }
+
+      /* ===== Download Links ===== */
+      .download-links a {
+        display: inline-block;
+        background-color: #007bff;
+        color: white;
+        padding: 8px 14px;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        margin-right: 8px;
+      }
+
+      .download-links a:hover {
+        background-color: #0056b3;
+      }
+
+      /* ===== Responsive ===== */
+      @media (max-width: 450px) {
+        .card {
+          width: 90%;
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="logo">Online Voting System</div>
+    </nav>
+
+    <div class="container">
+      <div class="card">
+        <h2>Voter Details</h2>
+
+        <!-- Photo -->
+        <p style="text-align: center">
+          <img
+            th:src="@{${'http://localhost:8080' + voter.photoUrl}}"
+            alt="Voter Photo"
+            style="width: 100px; height: auto; border-radius: 5px"
+          />
+        </p>
+
+        <!-- Download Links -->
+        <div
+          class="download-links"
+          style="text-align: center; margin-bottom: 15px"
+        >
+          <a
+            th:href="@{${'http://localhost:8080' + voter.voterIdFileUrl}}"
+            download
+            >Download Voter ID</a
+          >
+          <a
+            th:href="@{${'http://localhost:8080' + voter.aadharFileUrl}}"
+            download
+            >Download Aadhar</a
+          >
+        </div>
+
+        <p><b>Name:</b> <span th:text="${voter.name}"></span></p>
+        <p><b>Email:</b> <span th:text="${voter.email}"></span></p>
+        <p><b>Voter ID:</b> <span th:text="${voter.voterId}"></span></p>
+        <p><b>Aadhar:</b> <span th:text="${voter.aadhar}"></span></p>
+        <p>
+          <b>Constituency:</b> <span th:text="${voter.constituency}"></span>
+        </p>
+
+        <div class="actions">
+          <a
+            th:href="@{'/admin/approve-voter/' + ${voter.id}}"
+            class="btn btn-approve"
+            >Approve</a
+          >
+          <a
+            th:href="@{'/admin/reject-voter/' + ${voter.id}}"
+            class="btn btn-reject"
+            >Reject</a
+          >
+          <a href="/admin/dashboard" class="btn btn-back">Back</a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

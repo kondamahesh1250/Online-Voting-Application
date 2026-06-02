@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Admin Dashboard | Online Voting System</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f5f6fa;
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        text-decoration: none;
+        list-style: none;
+      }
+      a {
+        text-decoration: none !important;
+      }
+
+      section {
+        background: white;
+        margin-bottom: 40px;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      h3 {
+        margin-bottom: 15px;
+      }
+
+      header {
+        background-color: #007bff;
+        color: white;
+        padding: 15px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      header h2 {
+        margin: 0;
+      }
+
+      nav a {
+        color: white;
+        text-decoration: none;
+        margin-left: 20px;
+        font-weight: bold;
+      }
+
+      nav a:hover {
+        text-decoration: underline;
+      }
+
+      main {
+        padding: 30px;
+      }
+
+      section {
+        background: white;
+        margin-bottom: 30px;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+      }
+
+      h3 {
+        color: #333;
+        border-bottom: 2px solid #007bff;
+        padding-bottom: 5px;
+      }
+
+      input,
+      button,
+      select {
+        margin: 5px;
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+      }
+
+      button {
+        background-color: #007bff;
+        color: white;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background-color: #0056b3;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+      }
+
+      th,
+      td {
+        border: 1px solid #ddd;
+        padding: 10px;
+        text-align: center;
+      }
+
+      th {
+        background-color: #007bff;
+        color: white;
+      }
+
+      tr:nth-child(even) {
+        background-color: #f9f9f9;
+      }
+
+      img {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+      }
+
+      #flash-msg {
+        background-color: #e8f4ff;
+        border-left: 4px solid #007bff;
+        padding: 10px;
+        font-weight: 500;
+        border-radius: 5px;
+        width: fit-content;
+      }
+      #constituencyCheckboxes {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-top: 10px;
+      }
+
+      #constituencyCheckboxes label {
+        background: #f8f9fa;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        padding: 8px 12px;
+        cursor: pointer;
+        user-select: none;
+        transition: 0.2s;
+      }
+
+      #constituencyCheckboxes label:hover {
+        background: #e8f0ff;
+        border-color: #007bff;
+      }
+
+      #constituencyCheckboxes input[type="checkbox"] {
+        margin-right: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h2>Online Voting System - Admin Panel</h2>
+      <nav>
+        <a href="/admin/dashboard">Dashboard</a>
+        <!--        <a href="/admin/results/1">View Results</a>-->
+        <a href="/admin/logout">Logout</a>
+      </nav>
+    </header>
+
+    <main>
+     <div style="text-align:center;"><p id="flash-msg" th:if="${msg}" th:text="${msg}" style="color: blue"></p></div>
+
+      <!-- Create Election -->
+      <section>
+        <h3>Create Election</h3>
+        <form action="/admin/create-election" method="post">
+          <input name="electionName" placeholder="Election Name" required />
+
+          <!-- Election Type Dropdown -->
+          <select name="type" required>
+            <option value="">-- Select Type --</option>
+            <option value="MLA">MLA</option>
+            <option value="Sarpanch">Sarpanch</option>
+            <option value="MP">MP</option>
+          </select>
+          <br /><br />
+          <!-- Constituency Dropdown-->
+          <label>Select Constituency</label>
+          <div id="constituencyCheckboxes">
+            <label
+              ><input type="checkbox" name="constituency[]" value="Hyderabad" />
+              Hyderabad</label
+            ><br />
+            <label
+              ><input type="checkbox" name="constituency[]" value="Nizamabad" />
+              Nizamabad</label
+            ><br />
+            <label
+              ><input
+                type="checkbox"
+                name="constituency[]"
+                value="Rangareddy"
+              />
+              Rangareddy</label
+            ><br />
+            <label
+              ><input type="checkbox" name="constituency[]" value="Warangal" />
+              Warangal</label
+            ><br />
+            <label
+              ><input
+                type="checkbox"
+                name="constituency[]"
+                value="Karimnagar"
+              />
+              Karimnagar</label
+            >
+          </div>
+          <br />
+          <button type="submit" class="btn btn-primary">Create</button>
+        </form>
+
+        <h4>Existing Elections</h4>
+        <table class="table table-bordered mt-3">
+          <thead class="table-primary">
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Type</th>
+              <th>Constituency</th>
+              <th>Election Date</th>
+              <th>Election Result</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:each="e : ${elections}">
+              <td th:text="${e.id}"></td>
+              <td th:text="${e.electionName}"></td>
+              <td th:text="${e.type}"></td>
+              <td th:text="${e.constituency}"></td>
+              <td th:text="${e.electionDate}"></td>
+              <td th:text="${e.electionDate}"></td>
+              <td>
+                <span th:if="${e.active}" class="text-success">Active</span>
+                <span th:if="${!e.active}" class="text-danger">Inactive</span>
+              </td>
+              <td>
+                <form
+                  th:if="${!e.active}"
+                  th:action="@{'/admin/start-election/' + ${e.id}}"
+                  method="post"
+                  style="display: inline"
+                >
+                  <button class="btn btn-success btn-sm">Start</button>
+                </form>
+                <form
+                  th:if="${e.active}"
+                  th:action="@{'/admin/end-election/' + ${e.id}}"
+                  method="post"
+                  style="display: inline"
+                >
+                  <button class="btn btn-danger btn-sm">Stop</button>
+                </form>
+                <form
+                  th:if="${!e.active}"
+                  th:action="@{'/admin/results/' + ${e.id}}"
+                  method="get"
+                  style="display: inline"
+                >
+                  <button class="btn btn-success btn-sm">View Results</button>
+                </form>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+      <hr style="border: 1px solid #ccc; margin: 30px 0" />
+
+      <!-- Register Candidate -->
+      <section>
+        <h3>Register Candidate</h3>
+        <form
+          action="/admin/register-candidate"
+          method="post"
+          enctype="multipart/form-data"
+        >
+          <input type="file" name="photo" accept="image/*" required />
+          <input name="name" placeholder="Name" required />
+          <input name="email" placeholder="Email" required />
+          <input name="voterId" placeholder="Voter ID" required />
+          <input name="aadhar" placeholder="Aadhar" required />
+
+          <!-- Election dropdown -->
+          <select name="electionId" id="electionSelect" required>
+            <option value="">-- Select Election --</option>
+            <option
+              th:each="el : ${elections}"
+              th:value="${el.id}"
+              th:text="${el.electionName + ' (' + el.type + ')'}"
+            ></option>
+          </select>
+
+          <!-- Constituency dropdown -->
+          <select name="constituency" id="constituencySelect" required>
+            <option value="">-- Select Constituency --</option>
+          </select>
+
+          <select name="partySymbol" id="partySelect" required>
+            <option value="">-- Select Party --</option>
+            <option value="BJP 🪔">BJP 🪔</option>
+            <option value="INC 🕊️">INC 🕊️</option>
+            <option value="TRS 🚜">TRS 🚜</option>
+            <option value="AIMIM ☪️">AIMIM ☪️</option>
+          </select>
+          <br />
+          <button type="submit">Register Candidate</button>
+        </form>
+
+        <h4>Registered Candidates</h4>
+        <table>
+          <tr>
+            <th>Photo</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Constituency</th>
+            <th>Party</th>
+          </tr>
+          <tr th:each="c : ${candidates}">
+            <td>
+              <img
+                th:src="@{${'http://localhost:8080' + c.photo}}"
+                alt="photo"
+                style="width: 50px; height: 50px; border-radius: 5px"
+              />
+            </td>
+
+            <td th:text="${c.name}"></td>
+            <td th:text="${c.email}"></td>
+            <td th:text="${c.constituency}"></td>
+            <td th:text="${c.partySymbol}"></td>
+          </tr>
+        </table>
+      </section>
+      <hr style="border: 1px solid #ccc; margin: 30px 0" />
+
+      <!-- Approve Voters -->
+      <section>
+        <h3>Approve Voters</h3>
+        <table>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+          <tr th:each="v : ${voters}">
+            <td th:text="${v.name}"></td>
+            <td th:text="${v.email}"></td>
+            <td th:text="${v.approved} ? 'Approved' : 'Pending'"></td>
+            <td>
+              <a
+                th:href="@{'/admin/view-voter/' + ${v.id}}"
+                style="
+                  border: 0;
+                  border-radius: 5px;
+                  padding: 8px;
+                  background-color: #007bff;
+                  color: white;
+                "
+                >View</a
+              >
+            </td>
+          </tr>
+        </table>
+      </section>
+    </main>
+
+    <script th:inline="javascript">
+          /*<![CDATA[*/
+          const constituencyPartiesMap = [[${constituencyPartiesMap}]];
+      <!--    const constituencySelect = document.getElementById('constituencySelect');-->
+          const partySelect = document.getElementById('partySelect');
+
+          function updatePartyOptions() {
+              const selected = constituencySelect.value;
+              for (let option of partySelect.options) {
+                  if(option.value !== "") {
+                      option.disabled = constituencyPartiesMap[selected]?.includes(option.value) || false;
+                  }
+              }
+          }
+
+          constituencySelect.addEventListener('change', updatePartyOptions);
+          window.addEventListener('load', updatePartyOptions);
+          /*]]>*/
+    </script>
+
+    <script th:inline="javascript">
+      /*<![CDATA[*/
+      const electionConstituencyMap = JSON.parse(
+        /*[[${electionConstituencyMapJson}]]*/ "{}"
+      );
+      console.log("Election → Constituency Map:", electionConstituencyMap);
+
+      const electionSelect = document.getElementById("electionSelect");
+      const constituencySelect = document.getElementById("constituencySelect");
+
+      electionSelect.addEventListener("change", function () {
+        const electionId = this.value;
+        constituencySelect.innerHTML =
+          '<option value="">-- Select Constituency --</option>';
+
+        if (electionId && electionConstituencyMap[electionId]) {
+          electionConstituencyMap[electionId].forEach((c) => {
+            const option = document.createElement("option");
+            option.value = c.trim();
+            option.textContent = c.trim();
+            constituencySelect.appendChild(option);
+          });
+        }
+      });
+      /*]]>*/
+    </script>
+
+    <script>
+      // Wait 5 seconds, then hide the message
+      setTimeout(function () {
+        var msg = document.getElementById("flash-msg");
+        if (msg) {
+          msg.style.display = "none";
+        }
+      }, 5000); // 5000ms = 5 seconds
+    </script>
+
+    <script>
+      document
+        .querySelector('form[action="/admin/create-election"]')
+        .addEventListener("submit", (e) => {
+          const start = new Date(
+            document.querySelector('[name="startDate"]').value
+          );
+          const end = new Date(
+            document.querySelector('[name="endDate"]').value
+          );
+          if (start >= end) {
+            alert("End date must be after start date.");
+            e.preventDefault();
+          }
+        });
+    </script>
+  </body>
+</html>

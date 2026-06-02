@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Admin Login | Online Voting System</title>
+    <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+    />
+    <style>
+        body {
+          font-family: Arial, sans-serif;
+          background-color: #f5f6fa;
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+          text-decoration: none;
+          list-style: none;
+        }
+        a {
+          text-decoration: none !important;
+        }
+        /* ===== Navbar ===== */
+        nav {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          background-color: #007bff;
+          padding: 12px 20px;
+          box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        nav .logo {
+          font-weight: bold;
+          font-size: 1.2rem;
+          color: white;
+        }
+        nav .nav-links {
+          display: flex;
+          gap: 12px;
+        }
+        nav .nav-links a {
+          color: white;
+          font-weight: 500;
+          padding: 8px 12px;
+          border-radius: 5px;
+          transition: all 0.3s ease;
+        }
+        nav .nav-links a:hover {
+          background-color: white;
+          color: #007bff;
+        }
+        .error {
+          color: red;
+          margin-bottom: 10px;
+          font-size: 0.9rem;
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 400px) {
+          form {
+            width: 90%;
+            padding: 30px 20px;
+          }
+        }
+    </style>
+</head>
+<body>
+<nav>
+    <div><a href="/" class="logo">Online Voting System</a></div>
+    <div class="nav-links">
+        <a th:href="@{/admin/login}">Admin Login</a>
+        <!--        <a th:href="@{/candidate/login}">Candidate Login</a>-->
+        <a th:href="@{/voter/register}">Voter Registration</a>
+        <a th:href="@{/voter/login}">Voter Login</a>
+    </div>
+</nav>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header text-center bg-primary text-white">
+                    <h4>Admin Login</h4>
+                </div>
+
+                <div th:if="${logoutMsg}" id="logoutMsgBox" class="alert alert-success">
+                    <p th:text="${logoutMsg}"></p>
+                </div>
+                <div th:if="${error}" id="errorMsgBox" class="alert alert-danger">
+                    <p th:text="${error}"></p>
+                </div>
+
+                <div class="card-body">
+                    <form th:action="@{/admin/login}" method="post">
+                        <div class="mb-3">
+                            <label class="form-label">Username</label>
+                            <input
+                                    type="text"
+                                    name="email"
+                                    class="form-control"
+                                    placeholder="Enter username"
+                                    required
+                            />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input
+                                    type="password"
+                                    name="password"
+                                    class="form-control"
+                                    placeholder="Enter password"
+                                    required
+                            />
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">Login</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    setTimeout(function() {
+        let box1 = document.getElementById("logoutMsgBox");
+          let box2 = document.getElementById("errorMsgBox");
+
+            if(box1) box1.style.display = 'none';
+            if(box2) box2.style.display = 'none';
+    }, 3000);
+</script>
+</body>
+</html>

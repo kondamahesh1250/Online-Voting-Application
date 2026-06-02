@@ -1,0 +1,169 @@
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Online Voting System</title>
+    <style>
+      /* ===== Global Styles ===== */
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        text-decoration: none;
+        list-style: none;
+        box-sizing: border-box;
+      }
+
+      body {
+        display: flex;
+        flex-direction: column;
+        font-family: Arial, sans-serif;
+        background-color: #f5f7fa;
+        color: #333;
+        min-height: 100vh;
+      }
+
+      a {
+        text-decoration: none;
+      }
+
+      /* ===== Navbar ===== */
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: #007bff;
+        padding: 12px 20px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      }
+      nav .logo {
+        font-weight: bold;
+        font-size: 1.2rem;
+        color: white;
+      }
+      nav .nav-links {
+        display: flex;
+        gap: 12px;
+      }
+      nav .nav-links a {
+        color: white;
+        font-weight: 500;
+        padding: 8px 12px;
+        border-radius: 5px;
+        transition: all 0.3s ease;
+      }
+      nav .nav-links a:hover {
+        background-color: white;
+        color: #007bff;
+      }
+
+      /* ===== Main Content ===== */
+      .hero {
+        text-align: center;
+        padding: 60px 20px;
+        background: #e3f2fd;
+      }
+      .hero h1 {
+        font-size: 2.2rem;
+        color: #004aad;
+        margin-bottom: 20px;
+      }
+      .hero p {
+        font-size: 1.2rem;
+        margin-bottom: 30px;
+      }
+
+      .features {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        padding: 40px 20px;
+        flex-wrap: wrap;
+        flex: 1; /* This pushes footer down */
+      }
+      .feature-card {
+        background: white;
+        padding: 25px 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        max-width: 250px;
+        flex: 1 1 250px;
+        text-align: center;
+        transition: transform 0.3s ease;
+      }
+      .feature-card:hover {
+        transform: translateY(-5px);
+      }
+      .feature-card h3 {
+        color: #004aad;
+        margin-bottom: 15px;
+      }
+      .feature-card p {
+        font-size: 1rem;
+        line-height: 1.5;
+      }
+
+      /* ===== Footer ===== */
+      footer {
+        background-color: #004aad;
+        color: white;
+        text-align: center;
+        padding: 15px 0;
+        font-size: 0.9rem;
+      }
+
+      /* ===== Responsive ===== */
+      @media (max-width: 768px) {
+        nav {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        nav .nav-links {
+          flex-wrap: wrap;
+          margin-top: 8px;
+        }
+        .features {
+          flex-direction: column;
+          align-items: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="logo">Online Voting System</div>
+      <div class="nav-links">
+        <a th:href="@{/admin/login}">Admin Login</a>
+        <!--        <a th:href="@{/candidate/login}">Candidate Login</a>-->
+        <a th:href="@{/voter/register}">Voter Registration</a>
+        <a th:href="@{/voter/login}">Voter Login</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <h1>Welcome to Online Voting System</h1>
+      <p>Exercise your right to vote securely and conveniently from anywhere</p>
+    </section>
+
+    <section class="features">
+      <div class="feature-card">
+        <h3>Secure Voting</h3>
+        <p>
+          State-of-the-art encryption and security measures to protect your vote
+        </p>
+      </div>
+      <div class="feature-card">
+        <h3>Easy Access</h3>
+        <p>Vote from anywhere using your computer or mobile device</p>
+      </div>
+      <div class="feature-card">
+        <h3>Real-time Results</h3>
+        <p>View election results as they come in with live updates</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2025 Online Voting System | Developed in Spring Boot & Thymeleaf</p>
+    </footer>
+  </body>
+</html>
